@@ -67,7 +67,7 @@
         </p>
       </div>
       <div class="terminal-card">
-        <pre class="terminal">[p33r0x:~]$ p2pctl connect bob@example.org --expect-fp 9f2c...a41b
+        <pre class="terminal">[p33r0x:~]$ p33r0x-ctl connect bob@example.org --expect-fp 9f2c...a41b
   [ok] identity: GOST R 34.10-2012/512, fingerprint TOFU-verified
   [ok] handshake: mutual signatures, transcript-bound session keys
   [ok] session: Kuznechik-CTR + HMAC-Streebog-512 (e2e, replay-proof)
@@ -252,7 +252,7 @@
       <div class="lang ru">
         <ul class="phases">
           <li class="done">[ok] <strong>Фаза 0.</strong> Крипто-PoC: все примитивы ГОСТ, тест-векторы.</li>
-          <li class="done">[ok] <strong>Фаза 1.</strong> Идентичность + прямые соединения: handshake, конверты, CLI (p2pctl), хранилище ключей.</li>
+          <li class="done">[ok] <strong>Фаза 1.</strong> Идентичность + прямые соединения: handshake, конверты, CLI (p33r0x-ctl), хранилище ключей.</li>
           <li class="done">[ok] <strong>Фаза 2.</strong> DHT + транспорт + bootstrap + NAT traversal (надёжный UDP, hole punching); ждёт верификации на реальных NAT.</li>
           <li class="todo">[..] <strong>Фаза 3.</strong> Onion routing: Sphinx-ячейки, intro-/guard-узлы.</li>
           <li class="todo">[..] <strong>Фаза 4.</strong> Сервис имён + TTL/mailbox: офлайн-доставка.</li>
@@ -267,7 +267,7 @@
       <div class="lang en">
         <ul class="phases">
           <li class="done">[ok] <strong>Phase 0.</strong> Crypto PoC: all GOST primitives, test vectors.</li>
-          <li class="done">[ok] <strong>Phase 1.</strong> Identity + direct connections: handshake, envelopes, CLI (p2pctl), keystore.</li>
+          <li class="done">[ok] <strong>Phase 1.</strong> Identity + direct connections: handshake, envelopes, CLI (p33r0x-ctl), keystore.</li>
           <li class="done">[ok] <strong>Phase 2.</strong> DHT + transport + bootstrap + NAT traversal (reliable UDP, hole punching); awaiting verification on real NATs.</li>
           <li class="todo">[..] <strong>Phase 3.</strong> Onion routing: Sphinx cells, intro/guard nodes.</li>
           <li class="todo">[..] <strong>Phase 4.</strong> Name service + TTL/mailbox: offline delivery.</li>
