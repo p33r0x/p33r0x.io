@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>p33r0x - P2P-мессенджер со сквозным шифрованием по ГОСТ</title>
+  <meta name="description" content="p33r0x: P2P messenger with GOST end-to-end encryption and onion routing. No central server. No trusting the relays.">
+  <meta property="og:title" content="p33r0x">
+  <meta property="og:description" content="P2P messenger with GOST e2e encryption and onion routing. No central server.">
+  <meta property="og:image" content="img/logo.svg">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="img/logo.svg" alt="" width="34" height="34">
+      <span class="wordmark">p33r0x</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#about"><span class="lang ru">о проекте</span><span class="lang en">about</span></a>
+      <a href="#features"><span class="lang ru">возможности</span><span class="lang en">features</span></a>
+      <a href="#architecture"><span class="lang ru">архитектура</span><span class="lang en">architecture</span></a>
+      <a href="#crypto"><span class="lang ru">криптография</span><span class="lang en">crypto</span></a>
+      <a href="#status"><span class="lang ru">статус</span><span class="lang en">status</span></a>
+      <a href="#links">GitHub</a>
+      <span class="lang-switch">
+        <button type="button" data-set-lang="ru">RU</button><span class="sep">/</span><button type="button" data-set-lang="en">EN</button>
+      </span>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ============================ hero ============================ -->
+    <section class="hero">
+      <pre class="hero-mark" aria-hidden="true">
+         .-"""-.
+       /   .-.   \
+      |   ( o )   |
+       \   '-'   /
+         '-...-'</pre>
+      <div class="hero-text">
+        <h1 class="wordmark big">p33r0x</h1>
+        <div class="lang ru">
+          <p class="tagline">P2P-мессенджер со сквозным шифрованием по ГОСТ
+          и onion-маршрутизацией. Без центрального сервера — и без доверия
+          ретрансляторам.</p>
+          <p class="sub">Идентичность — криптографический ключ. Сообщения —
+          AEAD-конверты. Маршруты — цепочки через реле. Протокол
+          версионен и готов к постквантовой миграции.</p>
+        </div>
+        <div class="lang en">
+          <p class="tagline">A P2P messenger with GOST end-to-end encryption
+          and onion routing. No central server — and no trusting the
+          relays.</p>
+          <p class="sub">Identity is a cryptographic key. Messages are AEAD
+          envelopes. Routes are circuits through relays. The protocol is
+          versioned and ready for post-quantum migration.</p>
+        </div>
+        <p class="cta">
+          <a class="btn" href="https://github.com/p33r0x">[ github ]</a>
+          <a class="btn" href="#status">[ <span class="lang ru">статус</span><span class="lang en">status</span> ]</a>
+        </p>
+      </div>
+      <div class="terminal-card">
+        <pre class="terminal">[p33r0x:~]$ p2pctl connect bob@example.org --expect-fp 9f2c...a41b
+  [ok] identity: GOST R 34.10-2012/512, fingerprint TOFU-verified
+  [ok] handshake: mutual signatures, transcript-bound session keys
+  [ok] session: Kuznechik-CTR + HMAC-Streebog-512 (e2e, replay-proof)
+  [ok] message delivered: ttl 7d, receipt acknowledged
+[p33r0x:~]$ <span class="cursor" aria-hidden="true"></span></pre>
+      </div>
+    </section>
+
+    <!-- ============================ about ============================ -->
+    <section id="about">
+      <h2><span class="hash">#</span><span class="lang ru">что это</span><span class="lang en">what is this</span></h2>
+      <div class="lang ru">
+        <p><strong>p33r0x</strong> — это P2P-мессенджер, в котором нет
+        центрального сервера: узлы-клиенты обмениваются сообщениями напрямую
+        или через ретрансляторы, а адреса и маршруты скрыты onion-цепочками.
+        Идентичность узла — криптографическая пара ключей; отпечаток
+        сверяется при первом подключении (TOFU).</p>
+        <p>Сквозное шифрование — по национальным ГОСТ-алгоритмам: 34.10-2012
+        (подпись и ECDH, 512 бит), Кузнечик 34.12-2015 (CTR-шифрование),
+        Стрибог 34.11-2018 (хеш и MAC). Ретранслятор видит только шифротекст
+        и не знает ни отправителя, ни получателя.</p>
+        <ul class="facts">
+          <li>нет центрального сервера и нет единой точки отказа;</li>
+          <li>сквозное шифрование: реле не видят открытый текст;</li>
+          <li>несколько устройств у одного аккаунта с автосинхронизацией;</li>
+          <li>недоставленные сообщения истекают по TTL (по умолчанию 7 дней);</li>
+          <li>криптонаборы версионны: миграция на постквантовые алгоритмы
+              заложена в протокол.</li>
+        </ul>
+      </div>
+      <div class="lang en">
+        <p><strong>p33r0x</strong> is a P2P messenger with no central
+        server: client nodes exchange messages directly or through
+        relays, while addresses and routes are hidden inside onion
+        circuits. A node's identity is a cryptographic key pair; the
+        fingerprint is verified on first connect (TOFU).</p>
+        <p>End-to-end encryption uses the Russian national GOST standards:
+        34.10-2012 (signatures and ECDH, 512 bit), Kuznechik 34.12-2015
+        (CTR cipher), Streebog 34.11-2018 (hash and MAC). A relay sees only
+        ciphertext and knows neither sender nor receiver.</p>
+        <ul class="facts">
+          <li>no central server, no single point of failure;</li>
+          <li>end-to-end encryption: relays never see plaintext;</li>
+          <li>several devices per account with automatic sync;</li>
+          <li>undelivered messages expire via TTL (7 days by default);</li>
+          <li>versioned crypto suites: the migration path to post-quantum
+              algorithms is built into the protocol.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================== features =========================== -->
+    <section id="features">
+      <h2><span class="hash">#</span><span class="lang ru">возможности</span><span class="lang en">features</span></h2>
+      <div class="grid">
+        <div class="card">
+          <h3><span class="lang ru">E2E по ГОСТ</span><span class="lang en">GOST end-to-end</span></h3>
+          <p class="lang ru">34.10-2012 / Кузнечик / Стрибог — открытые
+          национальные алгоритмы, а не «безопасность через неизвестность».</p>
+          <p class="lang en">34.10-2012 / Kuznechik / Streebog — open
+          national standards, not "security through obscurity".</p>
+        </div>
+        <div class="card">
+          <h3><span class="lang ru">Onion routing</span><span class="lang en">Onion routing</span></h3>
+          <p class="lang ru">Sphinx-цепочки через ретрансляторы: каждый
+          узел пути знает только соседей. Guard-узлы — в работе.</p>
+          <p class="lang en">Sphinx-style circuits through relays: every
+          hop knows only its neighbours. Guard nodes in work.</p>
+        </div>
+        <div class="card">
+          <h3><span class="lang ru">Без центрального сервера</span><span class="lang en">No central server</span></h3>
+          <p class="lang ru">DHT (Кадемлия на Стрибог) + rendezvous-реле;
+          bootstrap: DNS seed -> IRC-бот -> mDNS (LAN).</p>
+          <p class="lang en">DHT (Kademlia over Streebog) + rendezvous
+          relays; bootstrap: DNS seed -> IRC bot -> mDNS (LAN).</p>
+        </div>
+        <div class="card">
+          <h3><span class="lang ru">Мультиустройство</span><span class="lang en">Multi-device</span></h3>
+          <p class="lang ru">Сертификаты устройств, автосинхронизация
+          истории, отзыв скомпрометированного устройства.</p>
+          <p class="lang en">Device certificates, automatic history sync,
+          revocation of a compromised device.</p>
+        </div>
+        <div class="card">
+          <h3><span class="lang ru">TTL и mailbox</span><span class="lang en">TTL and mailbox</span></h3>
+          <p class="lang ru">Конверты живут ограниченное время; офлайн-
+          сообщения доставляются из mailbox до истечения TTL.</p>
+          <p class="lang en">Envelopes have a bounded lifetime; offline
+          messages are delivered from a mailbox until the TTL expires.</p>
+        </div>
+        <div class="card">
+          <h3><span class="lang ru">Криптогибкость</span><span class="lang en">Crypto agility</span></h3>
+          <p class="lang ru">Реестр криптонаборов + версионность протокола:
+          путь к постквантовым алгоритмам заложен заранее.</p>
+          <p class="lang en">A crypto-suite registry + protocol
+          versioning: the path to post-quantum algorithms is planned
+          upfront.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= architecture ========================= -->
+    <section id="architecture">
+      <h2><span class="hash">#</span><span class="lang ru">архитектура</span><span class="lang en">architecture</span></h2>
+      <pre class="diagram">
++-----------+   onion    +-----------+   onion    +-----------+
+| client A  | &lt;--------&gt; |  relay    | &lt;--------&gt; | client B  |
++-----------+   circuit  +-----------+   circuit  +-----------+
+      |                       |
+      |                       +--- DHT (Kademlia / Streebog)
+      |                       +--- rendezvous registry (relayd)
+      |
+      +--- bootstrap:  config -&gt; DNS seed -&gt; IRC bot -&gt; mDNS (LAN)</pre>
+      <div class="lang ru">
+        <p>Клиент хранит идентичность и контакты, умеет быть ретранслятором
+        и обнаруживает пиров через настраиваемую цепочку: файл конфигурации ->
+        DNS seed-домен -> публичный IRC-канал с ботом-каталогом -> mDNS-маяк
+        в локальной сети. Каждый способ можно отключить в конфиге.
+        DHT хранит подписанные владельцем записи (контакты, ключи,
+        descriptor'ы); rendezvous-реле связывает пиров за NAT.</p>
+      </div>
+      <div class="lang en">
+        <p>A client keeps its identity and contacts, can act as a relay,
+        and discovers peers through a configurable chain: config file ->
+        DNS seed domain -> a public IRC channel with a catalogue bot -> an
+        mDNS beacon on the local network. Every method can be disabled in
+        the config. The DHT stores owner-signed records (contacts, keys,
+        descriptors); rendezvous relays connect peers behind NAT.</p>
+      </div>
+    </section>
+
+    <!-- =========================== crypto =========================== -->
+    <section id="crypto">
+      <h2><span class="hash">#</span><span class="lang ru">криптография</span><span class="lang en">crypto</span></h2>
+      <div class="lang ru">
+        <ul class="facts">
+          <li><strong>Набор v1:</strong> ГОСТ Р 34.10-2012 (512 бит) —
+              подпись и ECDH; Кузнечик 34.12-2015 — CTR; Стрибог 34.11-2018 —
+              хеш, MAC, HMAC, PBKDF2.</li>
+          <li><strong>Handshake (XX-паттерн):</strong> взаимные подписи
+              идентичностей, привязка ключей к транскрипту, TOFU-сверка
+              отпечатков; согласование наборов fail-closed (даунгрейд
+              отсечён).</li>
+          <li><strong>Конверты:</strong> AEAD «шифрование-затем-MAC»;
+              key_enc привязан в MAC — неверный ключ даёт ошибку тега, а не
+              молчаливый мусор. Replay-защита по монотонному seq, TTL на
+              конверте.</li>
+          <li><strong>Хранилище ключей:</strong> контейнер версии 1 —
+              PBKDF2-HMAC-Streebog-512 (по умолчанию 200k итераций) +
+              AEAD; файл с правами 0600; секреты затираются после
+              использования.</li>
+          <li><strong>Криптогибкость:</strong> реестр наборов и версионный
+              протокол — смена шифров/хешей и переход к постквантовым
+              алгоритмам не ломают wire-формат.</li>
+        </ul>
+      </div>
+      <div class="lang en">
+        <ul class="facts">
+          <li><strong>Suite v1:</strong> GOST R 34.10-2012 (512 bit) —
+              signatures and ECDH; Kuznechik 34.12-2015 — CTR; Streebog
+              34.11-2018 — hash, MAC, HMAC, PBKDF2.</li>
+          <li><strong>Handshake (XX pattern):</strong> mutual identity
+              signatures, transcript-bound keys, TOFU fingerprint check;
+              suite negotiation is fail-closed (downgrades are cut off).</li>
+          <li><strong>Envelopes:</strong> encrypt-then-MAC AEAD; key_enc is
+              bound into the MAC — a wrong key yields a tag error, not
+              silent garbage. Replay protection via a monotonic seq, TTL on
+              every envelope.</li>
+          <li><strong>Keystore:</strong> version-1 container —
+              PBKDF2-HMAC-Streebog-512 (200k iterations by default) +
+              AEAD; file mode 0600; secrets are wiped after use.</li>
+          <li><strong>Crypto agility:</strong> a suite registry and a
+              versioned protocol — changing ciphers/hashes and moving to
+              post-quantum algorithms does not break the wire format.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================== status =========================== -->
+    <section id="status">
+      <h2><span class="hash">#</span><span class="lang ru">статус</span><span class="lang en">status</span></h2>
+      <div class="lang ru">
+        <ul class="phases">
+          <li class="done">[ok] <strong>Фаза 0.</strong> Крипто-PoC: все примитивы ГОСТ, тест-векторы.</li>
+          <li class="done">[ok] <strong>Фаза 1.</strong> Идентичность + прямые соединения: handshake, конверты, CLI (p2pctl), хранилище ключей.</li>
+          <li class="done">[ok] <strong>Фаза 2.</strong> DHT + транспорт + bootstrap + NAT traversal (надёжный UDP, hole punching); ждёт верификации на реальных NAT.</li>
+          <li class="todo">[..] <strong>Фаза 3.</strong> Onion routing: Sphinx-ячейки, intro-/guard-узлы.</li>
+          <li class="todo">[..] <strong>Фаза 4.</strong> Сервис имён + TTL/mailbox: офлайн-доставка.</li>
+          <li class="todo">[..] <strong>Фаза 5.</strong> Мультиустройство + файлы + базовые группы.</li>
+          <li class="todo">[..] <strong>Фаза 6.</strong> Qt-клиент для Linux.</li>
+          <li class="todo">[..] <strong>Фаза 7.</strong> Android + hardening: fuzzing, аудит, v1.0.</li>
+        </ul>
+        <p class="note">Проект в активной разработке — <strong>не для
+        продакшна</strong>. Аудит безопасности проведён; все найденные
+        проблемы исправлены. Код — GPL-3.0-or-later.</p>
+      </div>
+      <div class="lang en">
+        <ul class="phases">
+          <li class="done">[ok] <strong>Phase 0.</strong> Crypto PoC: all GOST primitives, test vectors.</li>
+          <li class="done">[ok] <strong>Phase 1.</strong> Identity + direct connections: handshake, envelopes, CLI (p2pctl), keystore.</li>
+          <li class="done">[ok] <strong>Phase 2.</strong> DHT + transport + bootstrap + NAT traversal (reliable UDP, hole punching); awaiting verification on real NATs.</li>
+          <li class="todo">[..] <strong>Phase 3.</strong> Onion routing: Sphinx cells, intro/guard nodes.</li>
+          <li class="todo">[..] <strong>Phase 4.</strong> Name service + TTL/mailbox: offline delivery.</li>
+          <li class="todo">[..] <strong>Phase 5.</strong> Multi-device + files + basic groups.</li>
+          <li class="todo">[..] <strong>Phase 6.</strong> Qt client for Linux.</li>
+          <li class="todo">[..] <strong>Phase 7.</strong> Android + hardening: fuzzing, audit, v1.0.</li>
+        </ul>
+        <p class="note">Under active development — <strong>not production
+        ready</strong>. A security audit was performed; all findings are
+        fixed. Code is GPL-3.0-or-later.</p>
+      </div>
+    </section>
+
+    <!-- =========================== links =========================== -->
+    <section id="links">
+      <h2><span class="hash">#</span><span class="lang ru">ссылки</span><span class="lang en">links</span></h2>
+      <ul class="facts">
+        <li><a href="https://github.com/p33r0x">GitHub: github.com/p33r0x</a>
+            — <span class="lang ru">ядро, CLI, бот, оверлей Gentoo</span><span class="lang en">core, CLI, bot, Gentoo overlay</span></li>
+        <li><a href="https://p33r0x.dev">p33r0x.dev</a>
+            — <span class="lang ru">документация</span><span class="lang en">documentation</span>
+            <span class="lang ru">(скоро)</span><span class="lang en">(coming soon)</span></li>
+        <li>seed.p33r0x.io —
+            <span class="lang ru">демо-узел rendezvous-реле</span><span class="lang en">rendezvous relay demo node</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="slogan"><span class="lang ru">Не доверяй — проверяй.</span><span class="lang en">Trust nothing. Verify everything.</span></p>
+    <p class="meta">GPL-3.0-or-later | 2026 p33r0x contributors</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
