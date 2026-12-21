@@ -133,9 +133,11 @@
         <div class="card">
           <h3><span class="lang ru">Onion routing</span><span class="lang en">Onion routing</span></h3>
           <p class="lang ru">Sphinx-цепочки через ретрансляторы: каждый
-          узел пути знает только соседей. Guard-узлы — в работе.</p>
+          узел пути знает только соседей. Guard-узлы, onion-сессии с ARQ-
+          доставкой и защита от трафик-анализа v1 — готовы.</p>
           <p class="lang en">Sphinx-style circuits through relays: every
-          hop knows only its neighbours. Guard nodes in work.</p>
+          hop knows only its neighbours. Guard nodes, onion sessions with
+          ARQ delivery and traffic-analysis protection v1 — done.</p>
         </div>
         <div class="card">
           <h3><span class="lang ru">Без центрального сервера</span><span class="lang en">No central server</span></h3>
@@ -253,8 +255,8 @@
         <ul class="phases">
           <li class="done">[ok] <strong>Фаза 0.</strong> Крипто-PoC: все примитивы ГОСТ, тест-векторы.</li>
           <li class="done">[ok] <strong>Фаза 1.</strong> Идентичность + прямые соединения: handshake, конверты, CLI (p33r0x-ctl), хранилище ключей.</li>
-          <li class="done">[ok] <strong>Фаза 2.</strong> DHT + транспорт + bootstrap + NAT traversal (надёжный UDP, hole punching); ждёт верификации на реальных NAT.</li>
-          <li class="todo">[..] <strong>Фаза 3.</strong> Onion routing: Sphinx-ячейки, intro-/guard-узлы.</li>
+          <li class="done">[ok] <strong>Фаза 2.</strong> DHT + транспорт + bootstrap + NAT traversal (надёжный UDP, hole punching); верифицировано на реальных NAT: 86 % успешных пробоев через seed-узел.</li>
+          <li class="done">[ok] <strong>Фаза 3.</strong> Onion routing: Sphinx-ячейки на ГОСТ, PoP, intro-/guard-узлы, onion-сессии с ARQ, сервис имён, TA v1 (фикс-размеры, padding, jitter keepalive).</li>
           <li class="todo">[..] <strong>Фаза 4.</strong> Сервис имён + TTL/mailbox: офлайн-доставка.</li>
           <li class="todo">[..] <strong>Фаза 5.</strong> Мультиустройство + файлы + базовые группы.</li>
           <li class="todo">[..] <strong>Фаза 6.</strong> Qt-клиент для Linux.</li>
@@ -268,8 +270,8 @@
         <ul class="phases">
           <li class="done">[ok] <strong>Phase 0.</strong> Crypto PoC: all GOST primitives, test vectors.</li>
           <li class="done">[ok] <strong>Phase 1.</strong> Identity + direct connections: handshake, envelopes, CLI (p33r0x-ctl), keystore.</li>
-          <li class="done">[ok] <strong>Phase 2.</strong> DHT + transport + bootstrap + NAT traversal (reliable UDP, hole punching); awaiting verification on real NATs.</li>
-          <li class="todo">[..] <strong>Phase 3.</strong> Onion routing: Sphinx cells, intro/guard nodes.</li>
+          <li class="done">[ok] <strong>Phase 2.</strong> DHT + transport + bootstrap + NAT traversal (reliable UDP, hole punching); verified on real NATs: 86% successful punches through a seed node.</li>
+          <li class="done">[ok] <strong>Phase 3.</strong> Onion routing: GOST Sphinx cells, PoP, intro/guard nodes, onion sessions with ARQ, name service, TA v1 (fixed sizes, padding, keepalive jitter).</li>
           <li class="todo">[..] <strong>Phase 4.</strong> Name service + TTL/mailbox: offline delivery.</li>
           <li class="todo">[..] <strong>Phase 5.</strong> Multi-device + files + basic groups.</li>
           <li class="todo">[..] <strong>Phase 6.</strong> Qt client for Linux.</li>
